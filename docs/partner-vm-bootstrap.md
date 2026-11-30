@@ -211,7 +211,12 @@ multichain-eth-execution-rpc-url-mainnet
 multichain-sol-account-sk-mainnet-0
 multichain-sol-rpc-http-url-mainnet
 multichain-midnight-funding-seed-mainnet
+midnight-http-rpc-url-mainnet
+midnight-ws-rpc-url-mainnet
 ```
+
+The two `midnight-*-rpc-url-mainnet` secrets hold the Midnight node HTTP URL
+and the Midnight indexer WebSocket URL the node uses.
 
 ### Testnet secret IDs
 

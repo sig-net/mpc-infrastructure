@@ -125,6 +125,9 @@ For mainnet, that means the deployment should be able to resolve:
 - `multichain-eth-execution-rpc-url-mainnet`
 - `multichain-sol-account-sk-mainnet-0`
 - `multichain-sol-rpc-http-url-mainnet`
+- `multichain-midnight-funding-seed-mainnet`
+- `midnight-http-rpc-url-mainnet`
+- `midnight-ws-rpc-url-mainnet`
 
 For testnet, the deployment should be able to resolve:
 
