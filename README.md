@@ -19,7 +19,6 @@ live in [docs/repository-overview.md](docs/repository-overview.md).
 - `terraform/partner-testnet` - current testnet partner VM deployment
 - `terraform/modules/instance-from-tpl` - VM instantiation helper
 - `terraform/modules/mig_template` - COS instance-template helper
-- `terraform/modules/multichain` - older Cloud Run deployment module
 - `key_scripts/generate_keys` - helper for generating bootstrap keys
 - `key_scripts/generate_midnight_wallet` - helper for generating a node's
   Midnight funding wallet
