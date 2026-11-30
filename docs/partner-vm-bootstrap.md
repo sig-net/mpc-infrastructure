@@ -8,10 +8,6 @@ Use this guide when:
 - you want the node to follow the signed manifest release channel
 - you need the Terraform inputs and secret names to match the current contract in this repository
 
-Use the migration guide instead when the partner already has an older deployment:
-
-- [Migration Guide For Existing Partner Nodes](migrating-existing-partner-node.md)
-
 ## What You Will Deploy
 
 The current partner VM stack includes:
