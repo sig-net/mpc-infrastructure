@@ -137,10 +137,7 @@ npm ci
 npm run generate:wallet
 ```
 
-This prints the wallet's addresses for Midnight mainnet, which is what a
-mainnet node needs. The network sets how the addresses are spelt, so a node on
-another network names it after a `--`: `npm run generate:wallet -- preprod`
-for a testnet node, or `-- preview` for a development node. The output is:
+This prints the wallet's addresses for Midnight mainnet. The output is:
 
 - `Seed Words`: a random 24-word BIP-39 mnemonic.
 - `Seed Hex`: the same seed as 128 hex characters. This is the value the node
