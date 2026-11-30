@@ -86,8 +86,6 @@ module "ig_template" {
         MPC_SOL_RPC_HTTP_URL           = data.google_secret_manager_secret_version.sol_rpc_http_url_secret_id[count.index].secret_data
         MPC_SOL_RPC_WS_URL             = data.google_secret_manager_secret_version.sol_rpc_ws_url_secret_id[count.index].secret_data
         MPC_SOL_PROGRAM_ADDRESS        = var.node_configs[count.index].sol_program_address
-        MPC_HYDRATION_RPC_WS_URL       = data.google_secret_manager_secret_version.hydration_rpc_ws_url_secret_id[count.index].secret_data
-        MPC_HYDRATION_SIGNER_URI       = data.google_secret_manager_secret_version.hydration_signer_uri_secret_id[count.index].secret_data
       }
     )
     participant_name        = "multichain-${var.env}-partner-${count.index}"

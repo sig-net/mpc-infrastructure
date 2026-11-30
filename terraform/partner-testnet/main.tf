@@ -78,8 +78,6 @@ module "ig_template" {
         MPC_SOL_RPC_HTTP_URL           = data.google_secret_manager_secret_version.sol_rpc_http_url_secret_id[count.index].secret_data
         MPC_SOL_RPC_WS_URL             = data.google_secret_manager_secret_version.sol_rpc_ws_url_secret_id[count.index].secret_data
         MPC_SOL_PROGRAM_ADDRESS        = var.node_configs[count.index].sol_program_address
-        MPC_HYDRATION_RPC_WS_URL       = var.node_configs[count.index].hydration_rpc_ws_url
-        MPC_HYDRATION_SIGNER_URI       = var.node_configs[count.index].hydration_signer_uri
       }
     )
     participant_name        = local.deployment_name

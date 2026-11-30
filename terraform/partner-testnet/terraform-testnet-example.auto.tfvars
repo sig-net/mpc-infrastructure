@@ -26,7 +26,5 @@ node_configs = [
     sol_rpc_http_url_secret_id      = "multichain-sol-rpc-http-url-testnet"
     sol_rpc_ws_url_secret_id        = "multichain-sol-rpc-ws-url-testnet"
     sol_program_address             = "SigTVbfRK9LsXWpSv9KgpabrQcFKr5hDdUwMhYsXyKg"
-    hydration_rpc_ws_url            = "<hydration-rpc-ws-url>" # <-- Change me
-    hydration_signer_uri            = "<hydration-signer-uri>" # <-- Change me
   },
 ]
