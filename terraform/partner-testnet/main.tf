@@ -66,17 +66,13 @@ module "ig_template" {
         MPC_ACCOUNT_SK                 = data.google_secret_manager_secret_version.account_sk_secret_id[count.index].secret_data
         MPC_CIPHER_SK                  = data.google_secret_manager_secret_version.cipher_sk_secret_id[count.index].secret_data
         MPC_SIGN_SK                    = data.google_secret_manager_secret_version.sign_sk_secret_id[count.index].secret_data
-        AWS_ACCESS_KEY_ID              = data.google_secret_manager_secret_version.aws_access_key_secret_id.secret_data
-        AWS_SECRET_ACCESS_KEY          = data.google_secret_manager_secret_version.aws_secret_key_secret_id.secret_data
         MPC_SK_SHARE_SECRET_ID         = var.node_configs[count.index].sk_share_secret_id
         MPC_REDIS_URL                  = var.redis_url
         MPC_ETH_ACCOUNT_SK             = data.google_secret_manager_secret_version.eth_account_sk_secret_id[count.index].secret_data
-        MPC_ETH_CONSENSUS_RPC_HTTP_URL = data.google_secret_manager_secret_version.eth_consensus_rpc_url_secret_id[count.index].secret_data
         MPC_ETH_EXECUTION_RPC_HTTP_URL = data.google_secret_manager_secret_version.eth_execution_rpc_url_secret_id[count.index].secret_data
         MPC_ETH_CONTRACT_ADDRESS       = var.node_configs[count.index].eth_contract_address
         MPC_SOL_ACCOUNT_SK             = data.google_secret_manager_secret_version.sol_account_sk_secret_id[count.index].secret_data
         MPC_SOL_RPC_HTTP_URL           = data.google_secret_manager_secret_version.sol_rpc_http_url_secret_id[count.index].secret_data
-        MPC_SOL_RPC_WS_URL             = data.google_secret_manager_secret_version.sol_rpc_ws_url_secret_id[count.index].secret_data
         MPC_SOL_PROGRAM_ADDRESS        = var.node_configs[count.index].sol_program_address
       }
     )

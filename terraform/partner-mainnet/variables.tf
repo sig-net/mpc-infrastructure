@@ -105,12 +105,10 @@ variable "node_configs" {
     sk_share_secret_id              = string
     domain                          = string
     eth_account_sk_secret_id        = string
-    eth_consensus_rpc_url_secret_id = string
     eth_execution_rpc_url_secret_id = string
     eth_contract_address            = string
     sol_account_sk_secret_id        = string
     sol_program_address             = string
-    sol_rpc_ws_url_secret_id        = string
     sol_rpc_http_url_secret_id      = string
   }))
 }
@@ -135,28 +133,12 @@ variable "static_env" {
       value = "v1.sig-net.near"
     },
     {
-      name  = "MPC_INDEXER_S3_BUCKET"
-      value = "near-lake-data-mainnet"
-    },
-    {
-      name  = "AWS_DEFAULT_REGION"
-      value = "eu-central-1"
-    },
-    {
       name  = "MPC_WEB_PORT"
       value = "3000"
     },
     {
       name  = "RUST_LOG"
       value = "mpc_node=info"
-    },
-    {
-      name  = "MPC_INDEXER_S3_REGION"
-      value = "eu-central-1"
-    },
-    {
-      name  = "MPC_CLIENT_HEADER_REFERER"
-      value = "https://sig.network"
     }
   ]
 }

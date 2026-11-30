@@ -207,10 +207,8 @@ multichain-cipher-sk-mainnet-0
 multichain-sign-sk-mainnet-0
 multichain-sk-share-mainnet-0
 multichain-eth-account-sk-mainnet-0
-multichain-eth-consensus-rpc-url-mainnet
 multichain-eth-execution-rpc-url-mainnet
 multichain-sol-account-sk-mainnet-0
-multichain-sol-rpc-ws-url-mainnet
 multichain-sol-rpc-http-url-mainnet
 multichain-midnight-funding-seed-mainnet
 ```
@@ -225,18 +223,9 @@ multichain-cipher-sk-testnet-0
 multichain-sign-sk-testnet-0
 multichain-sk-share-testnet-0
 multichain-eth-account-sk-testnet-0
-multichain-eth-consensus-rpc-url-testnet
 multichain-eth-execution-rpc-url-testnet
 multichain-sol-account-sk-testnet-0
 multichain-sol-rpc-http-url-testnet
-multichain-sol-rpc-ws-url-testnet
-```
-
-The current testnet Terraform also expects these shared indexer secrets to exist:
-
-```text
-multichain-indexer-aws-access-key
-multichain-indexer-aws-secret-key
 ```
 
 ### Upload helper
