@@ -125,10 +125,12 @@ Store each secret in Secret Manager under the ID it maps to:
 | `sign secret key` | `multichain-sign-sk-mainnet-0` |
 | `ethereum account private key` | `multichain-eth-account-sk-mainnet-0` |
 | `Solana private key` | `multichain-sol-account-sk-mainnet-0` |
+| `Seed Hex`, from the Midnight wallet generator below | `multichain-midnight-funding-seed-mainnet` |
 
 Send the chain-signatures team the public values: the NEAR account, cipher
-and sign public keys, the Ethereum public key and address, and the Solana
-public key. Never send a secret or private key.
+and sign public keys, the Ethereum public key and address, the Solana public
+key, and the two Midnight wallet addresses described below. Never send a
+secret, a private key or a seed.
 
 ### Midnight funding wallet
 
