@@ -2,26 +2,10 @@ use ethers::signers::LocalWallet;
 use ethers::signers::Signer;
 use hpke::kem::X25519HkdfSha256;
 use hpke::{Kem as KemTrait, Serializable};
-use sp_core::crypto::{Ss58AddressFormat, Ss58AddressFormatRegistry, Ss58Codec};
-use sp_core::{sr25519, Pair};
 use std::env;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-
-    let (hydration_pair, hydration_phrase, _seed) = sr25519::Pair::generate_with_phrase(None);
-
-    let polkadot_ss58 = hydration_pair
-        .public()
-        .to_ss58check_with_version(Ss58AddressFormatRegistry::PolkadotAccount.into());
-
-    let hydration_ss58 = hydration_pair
-        .public()
-        .to_ss58check_with_version(Ss58AddressFormat::custom(63));
-
-    println!("Hydrationsigner_uri (secret phrase): {hydration_phrase}");
-    println!("Polkadot ss58 address, prefix 0: {polkadot_ss58}");
-    println!("Hydration ss58 address, prefix 63: {hydration_ss58}");
 
     let solana_sk = near_crypto::SecretKey::from_random(near_crypto::KeyType::ED25519);
     let solana_pk = solana_sk.public_key();

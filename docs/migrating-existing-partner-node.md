@@ -17,7 +17,7 @@ Use the new-partner bootstrap guide instead when you are building a fresh node:
 
 For most migrations, the execution path is short:
 
-1. create any missing canonical secrets the current contract expects, including the Hydration secrets needed for the target environment
+1. create any missing canonical secrets the current contract expects
 2. update the local env-specific tfvars file so it matches both the live deployment values and the current Terraform contract
 3. run `terraform apply` from the correct environment directory
 
@@ -31,7 +31,7 @@ The current contract adds or formalizes several things that older partner deploy
 - a `chain-signatures-operator` container running beside the application container
 - signed release manifest bootstrap via `manifest_url`, `manifest_channel`, and `trusted_manifest_pubkey`
 - stricter alignment between Terraform secret names and runtime secret references
-- explicit Solana and Hydration runtime inputs in the mainnet contract
+- explicit Solana runtime inputs in the mainnet contract
 
 In other words, the migration is not just “change the app image.” It is a bootstrap-contract migration.
 
@@ -85,7 +85,6 @@ Confirm:
 - the current app image on the VM
 - whether an operator container already exists
 - the current Secret Manager secret names in the partner project
-- whether the node already has the Hydration values available
 - the current DNS name and load balancer setup
 - the current service account attached to the VM
 - the existing Terraform state location if Terraform still manages the node
@@ -128,10 +127,6 @@ For mainnet, that means the deployment should be able to resolve:
 - `multichain-sol-account-sk-mainnet-0`
 - `multichain-sol-rpc-ws-url-mainnet`
 - `multichain-sol-rpc-http-url-mainnet`
-- `multichain-hydration-rpc-ws-url-mainnet`
-- `multichain-hydration-signer-uri-mainnet`
-
-For the Hydration mainnet secrets, the goal is to have the canonical secret IDs created and wired now even before Hydration is enabled in the live manifest. Keep placeholder current values or revisions in place for now, then add a new secret revision later when the signed manifest release is ready to consume them.
 
 For testnet, the deployment should be able to resolve:
 
@@ -189,7 +184,6 @@ Compared with older deployments, expect to add or confirm:
 - `manifest_channel`
 - `poll_interval_seconds` if you need a non-default setting
 - Solana secret IDs
-- Hydration secret IDs for mainnet, or Hydration values for testnet
 
 Review the environment-specific tfvars file that matches the deployment you are
 migrating:
@@ -211,11 +205,6 @@ intend to rotate them. In practice, verify especially:
 - the existing mainnet domain or existing testnet endpoint
 - the secret IDs currently used by production
 - the current contract addresses or program addresses already tied to the node
-
-For Hydration, call out explicitly that these secrets are staged but not active
-yet. Partners should create the canonical secret IDs now, use placeholder
-current values or revisions for the time being, and expect a later
-signed-manifest release to start consuming them.
 
 ## Migration Sequence
 
@@ -315,7 +304,6 @@ curl -I https://<hostname>
 
 - secret names in Terraform do not exist in Secret Manager
 - legacy secret names still exist, but the new canonical names do not
-- Hydration secret IDs were never provisioned for the older deployment, even though a later manifest release will expect them
 - DNS is pointed correctly, but the load balancer backend is unhealthy
 - the operator bootstrap key or manifest URL is wrong for the environment
 - the current team can read the project but cannot update DNS or the Terraform state
