@@ -116,6 +116,20 @@ cd key_scripts/generate_keys
 cargo run
 ```
 
+Store each secret in Secret Manager under the ID it maps to:
+
+| Output line | Secret ID |
+|---|---|
+| `near account secret key` | `multichain-account-sk-mainnet-0` |
+| `cipher private key` | `multichain-cipher-sk-mainnet-0` |
+| `sign secret key` | `multichain-sign-sk-mainnet-0` |
+| `ethereum account private key` | `multichain-eth-account-sk-mainnet-0` |
+| `Solana private key` | `multichain-sol-account-sk-mainnet-0` |
+
+Send the chain-signatures team the public values: the NEAR account, cipher
+and sign public keys, the Ethereum public key and address, and the Solana
+public key. Never send a secret or private key.
+
 ### Midnight funding wallet
 
 A node that serves Midnight pays the fee of every response from its own
