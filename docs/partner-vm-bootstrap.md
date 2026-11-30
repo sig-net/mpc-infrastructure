@@ -38,7 +38,7 @@ Before starting, make sure you have:
 - a domain or subdomain you can manage in DNS
 - `git`, `gcloud`, `terraform`, and `cargo` on your local machine
 - access to the chain-signatures team for bootstrap coordination
-- an approved target image and operator image for the chosen environment
+- an approved target image and operator image for mainnet
 
 You will also need:
 
@@ -94,10 +94,7 @@ Recommended bucket settings:
 - uniform access enabled
 - soft delete enabled
 
-Use:
-
-- `state/mainnet` for mainnet
-- `state/testnet` for testnet
+Use `state/mainnet` as the state prefix.
 
 ## 4. Generate Node Keys
 
@@ -182,16 +179,10 @@ Treat all generated secret material as production credentials.
 
 Choose the account name the node will use.
 
-Recommended mainnet pattern:
+Recommended pattern:
 
 ```text
 <company-variation>.near
-```
-
-Recommended testnet pattern:
-
-```text
-<company-variation>.testnet
 ```
 
 Coordinate with the chain-signatures team to create or fund the required account if the partner cannot do that independently.
@@ -230,21 +221,6 @@ midnight-ws-rpc-url-mainnet
 The two `midnight-*-rpc-url-mainnet` secrets hold the Midnight node HTTP URL
 and the Midnight indexer WebSocket URL the node uses.
 
-### Testnet secret IDs
-
-Create these node-specific testnet secrets:
-
-```text
-multichain-account-sk-testnet-0
-multichain-cipher-sk-testnet-0
-multichain-sign-sk-testnet-0
-multichain-sk-share-testnet-0
-multichain-eth-account-sk-testnet-0
-multichain-eth-execution-rpc-url-testnet
-multichain-sol-account-sk-testnet-0
-multichain-sol-rpc-http-url-testnet
-```
-
 ### Upload helper
 
 The repository includes:
@@ -264,10 +240,9 @@ Do not commit `secrets.txt`.
 
 ## 8. Fill In Terraform Inputs
 
-Start from the relevant example file:
+Start from the example file:
 
 - `terraform/partner-mainnet/terraform-mainnet-example.auto.tfvars`
-- `terraform/partner-testnet/terraform-testnet-example.auto.tfvars`
 
 Important current operator-era inputs are:
 
@@ -292,22 +267,11 @@ For mainnet, `node_configs[0]` currently includes:
 
 ## 9. Initialize And Apply Terraform
 
-For mainnet:
-
 ```bash
 cd terraform/partner-mainnet
 terraform init
 terraform plan -var-file=terraform-mainnet.auto.tfvars
 terraform apply -var-file=terraform-mainnet.auto.tfvars
-```
-
-For testnet:
-
-```bash
-cd terraform/partner-testnet
-terraform init
-terraform plan -var-file=terraform-testnet.auto.tfvars
-terraform apply -var-file=terraform-testnet.auto.tfvars
 ```
 
 ## 10. Complete DNS Cutover
