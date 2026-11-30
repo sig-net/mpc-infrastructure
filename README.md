@@ -7,8 +7,7 @@ At a high level, this repo contains:
 
 - Terraform for partner VM deployments on GCP
 - the VM bootstrap contract used by the operator-based deployment model
-- supporting docs for new partner installs, migrations, and release-model
-  context
+- supporting docs for new partner installs and release-model context
 
 The detailed deployment model, runtime scope, and secret/bootstrap contract now
 live in [docs/repository-overview.md](docs/repository-overview.md).
@@ -22,7 +21,7 @@ live in [docs/repository-overview.md](docs/repository-overview.md).
 - `key_scripts/generate_keys` - helper for generating bootstrap keys
 - `key_scripts/generate_midnight_wallet` - helper for generating a node's
   Midnight funding wallet
-- `docs/` - deployment, migration, and repository reference docs
+- `docs/` - deployment and repository reference docs
 
 ## Docs Directory
 
@@ -30,8 +29,6 @@ live in [docs/repository-overview.md](docs/repository-overview.md).
   deployment models, current scope, and runtime contract
 - [Partner VM Bootstrap Guide](docs/partner-vm-bootstrap.md) - step-by-step
   guide for a new partner VM deployment
-- [Migration Guide For Existing Partner Nodes](docs/migrating-existing-partner-node.md) -
-  moving an existing partner deployment onto the current operator-based contract
 - [Kubernetes Deployment Overview](kubernetes/chain-signatures/example-node/README.md) - how the
   shared signed-release model relates to Kubernetes deployments outside this repo
 
@@ -47,7 +44,3 @@ If you are deploying a brand new partner node:
 4. Populate Secret Manager with the expected secret names
 5. Run Terraform
 6. Complete DNS cutover and validation
-
-If you already run an older partner deployment:
-
-- [Migration Guide For Existing Partner Nodes](docs/migrating-existing-partner-node.md)
