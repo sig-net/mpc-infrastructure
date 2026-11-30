@@ -6,3 +6,6 @@ multichain-eth-account-sk-mainnet-0=fred
 multichain-eth-execution-rpc-url-mainnet=xyz
 multichain-sol-account-sk-mainnet-0=abc
 multichain-sol-rpc-http-url-mainnet=ghi
+multichain-midnight-funding-seed-mainnet=jkl
+midnight-http-rpc-url-mainnet=mno
+midnight-ws-rpc-url-mainnet=pqr
