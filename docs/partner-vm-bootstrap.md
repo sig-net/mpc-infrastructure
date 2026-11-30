@@ -139,7 +139,7 @@ Midnight wallet. Generate that wallet with the second generator, which needs
 Node.js and npm:
 
 ```bash
-cd key_scripts/generate_midnight_wallet
+cd ../generate_midnight_wallet
 npm ci
 npm run generate:wallet
 ```
