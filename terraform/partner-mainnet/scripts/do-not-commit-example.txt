@@ -9,3 +9,5 @@ multichain-sol-rpc-http-url-mainnet=ghi
 multichain-midnight-funding-seed-mainnet=jkl
 midnight-http-rpc-url-mainnet=mno
 midnight-ws-rpc-url-mainnet=pqr
+multichain-tron-rpc-url-mainnet=https://api.trongrid.io
+multichain-tron-api-key-mainnet=stu
