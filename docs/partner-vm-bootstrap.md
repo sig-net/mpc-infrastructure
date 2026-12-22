@@ -172,6 +172,13 @@ and keep a unique seed value.
 
 Treat all generated secret material as production credentials.
 
+### Tron
+
+Tron needs no generated key. The node signs Tron requests with its MPC key
+shares like every other chain, and a separate relayer broadcasts them, so there
+is no Tron account or wallet to create. The node only needs a Tron RPC endpoint
+and a TronGrid API key, both stored in Secret Manager in step 7.
+
 ## 5. Reserve The NEAR Account
 
 Choose the account name the node will use.
@@ -213,10 +220,21 @@ multichain-sol-rpc-http-url-mainnet
 multichain-midnight-funding-seed-mainnet
 midnight-http-rpc-url-mainnet
 midnight-ws-rpc-url-mainnet
+multichain-tron-rpc-url-mainnet
+multichain-tron-api-key-mainnet
 ```
 
 The two `midnight-*-rpc-url-mainnet` secrets hold the Midnight node HTTP URL
 and the Midnight indexer WebSocket URL the node uses.
+
+`multichain-tron-rpc-url-mainnet` holds the Tron HTTP API base URL, for example
+`https://api.trongrid.io`. It must be a bare base URL: no path, query or
+fragment. The node rejects URLs that carry a provider key in the path, so put
+the key in `multichain-tron-api-key-mainnet` instead.
+
+`multichain-tron-api-key-mainnet` holds your own TronGrid API key, sent as the
+`TRON-PRO-API-KEY` header. TronGrid mainnet rejects requests with an unknown
+key, so create a real key from a TronGrid account your organisation controls.
 
 ### Upload helper
 
